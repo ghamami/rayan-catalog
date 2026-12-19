@@ -1,0 +1,65 @@
+@import "tailwindcss" source(none);
+@import "vazirmatn/Vazirmatn-Variable-font-face.css";
+@import "@majidh1/jalalidatepicker/dist/jalalidatepicker.min.css";
+@source "../views";
+@source "../js";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+    --font-sans: "Vazirmatn", ui-sans-serif, system-ui, sans-serif;
+    --color-brand-50: #ecfdf8;
+    --color-brand-100: #d1faec;
+    --color-brand-300: #6ee7c8;
+    --color-brand-500: #10a58a;
+    --color-brand-600: #0b8672;
+    --color-brand-700: #0c6b5d;
+    --color-brand-900: #0b3f38;
+}
+
+@layer base {
+    body { @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100; }
+    button, summary, select { cursor: pointer; }
+}
+
+@utility btn {
+    @apply inline-flex shrink-0 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-bold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500 disabled:opacity-50;
+}
+
+@utility badge {
+    @apply inline-block shrink-0 rounded-full px-2.5 py-0.5 text-xs font-bold whitespace-nowrap;
+}
+
+@layer components {
+    .card { @apply rounded-2xl border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+    .btn-primary { @apply btn bg-brand-600 text-white hover:bg-brand-700; }
+    .btn-soft { @apply btn bg-slate-100 text-slate-700 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700; }
+    .btn-danger { @apply btn bg-rose-50 text-rose-700 hover:bg-rose-100 dark:bg-rose-950 dark:text-rose-300; }
+    .icon-btn { @apply inline-grid size-10 shrink-0 place-items-center rounded-xl text-slate-500 transition hover:bg-slate-100 hover:text-brand-600 dark:hover:bg-slate-800; }
+    .input { @apply block w-full min-w-0 rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none transition focus:border-brand-500 focus:ring-3 focus:ring-brand-500/20 dark:border-slate-700 dark:bg-slate-950; }
+    .label { @apply mb-1.5 block text-sm font-medium text-slate-600 dark:text-slate-300; }
+    .chip { @apply shrink-0 rounded-full border border-slate-200 bg-white px-4 py-1.5 text-sm whitespace-nowrap dark:border-slate-700 dark:bg-slate-900; }
+    .chip-on { @apply border-brand-600! bg-brand-600! text-white; }
+    .badge-paid { @apply badge bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300; }
+    .badge-partial { @apply badge bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300; }
+    .badge-pending { @apply badge bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300; }
+    .badge-unpaid { @apply badge bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300; }
+    .muted { @apply text-sm text-slate-500 dark:text-slate-400; }
+    .nav-link { @apply flex items-center gap-3 rounded-xl px-3 py-2.5 text-slate-600 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800; }
+    .nav-on { @apply bg-brand-50! font-bold text-brand-700! dark:bg-brand-900! dark:text-brand-100!; }
+    .table { @apply w-full text-sm [&_td]:p-2 [&_th]:p-2 [&_th]:text-right [&_th]:font-bold; }
+}
+
+jdp-container { z-index: 100 !important; font-family: var(--font-sans); }
+.sortable-ghost { opacity: .35; }
+dialog::backdrop { background: rgb(2 6 23 / .75); }
+
+@media print {
+    @page { margin: 12mm; }
+    body { background: #fff !important; color: #000 !important; }
+    .no-print { display: none !important; }
+    .print-plain { border: 0 !important; box-shadow: none !important; padding: 0 !important; background: #fff !important; }
+    main { padding: 0 !important; margin: 0 !important; }
+    thead { display: table-header-group; }
+    tr { break-inside: avoid; }
+}

@@ -1,0 +1,8 @@
+# برای اجرا از داخل htdocs بدون تنظیم Virtual Host
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(\.env|vendor|storage|database|app|config|bootstrap|routes|resources)(/|$) - [F,L]
+    RewriteRule ^$ public/ [L]
+    RewriteCond %{REQUEST_URI} !/public/
+    RewriteRule (.*) public/$1 [L]
+</IfModule>
